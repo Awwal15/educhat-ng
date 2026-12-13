@@ -1,8 +1,9 @@
-import { Children, cloneElement, isValidElement, useState, useRef, useEffect, type ReactNode } from "react";
+import { Children, cloneElement, isValidElement, useState, useRef, useEffect, type ComponentProps, type ReactNode } from "react";
 import { ArrowLeft, Send, Loader2, History, X, MessageSquare, Trash2, Lightbulb, ChevronDown, ChevronUp } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Subject } from "@/data/subjects";
 import ReactMarkdown from "react-markdown";
+import type { Components } from "react-markdown";
 import { supabase } from "@/integrations/supabase/client";
 import { useAuth } from "@/components/AuthProvider";
 import { toast } from "sonner";
@@ -56,11 +57,11 @@ const renderMathChildren = (children: ReactNode): ReactNode =>
     return child;
   });
 
-const mathMarkdownComponents = {
-  p: ({ node: _node, children, ...props }: { node?: unknown; children?: ReactNode; [key: string]: unknown }) => (
+const mathMarkdownComponents: Components = {
+  p: ({ node: _node, children, ...props }: ComponentProps<"p"> & { node?: unknown }) => (
     <p {...props}>{renderMathChildren(children)}</p>
   ),
-  li: ({ node: _node, children, ...props }: { node?: unknown; children?: ReactNode; [key: string]: unknown }) => (
+  li: ({ node: _node, children, ...props }: ComponentProps<"li"> & { node?: unknown }) => (
     <li {...props}>{renderMathChildren(children)}</li>
   ),
 };
